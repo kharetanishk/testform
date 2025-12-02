@@ -1,0 +1,184 @@
+/* Custom animations and transitions */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Form input focus effects */
+.form-input {
+  transition: all 300ms;
+  transition-timing-function: ease-in-out;
+}
+
+.form-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary-300), 0 0 0 4px var(--color-soft-50),
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-color: var(--color-primary-400);
+  transform: translateY(-1px);
+}
+
+/* Button animations */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition: all 300ms;
+  transition-timing-function: ease-in-out;
+  transform: translateY(0);
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: white;
+  opacity: 0;
+  transition: opacity 300ms;
+  transform: scale(0);
+}
+
+.btn-primary:hover::before {
+  opacity: 0.2;
+  transform: scale(1);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-primary-300), 0 0 0 8px transparent;
+}
+
+/* Section animations */
+.section-enter {
+  animation: fadeIn 0.6s ease-out, slideUp 0.6s ease-out;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 300ms;
+  transition-timing-function: ease-in-out;
+}
+
+.card-hover:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-4px);
+}
+
+/* Input group animations */
+.input-group {
+  transition: all 300ms;
+}
+
+.input-group:focus-within {
+  transform: scale(1.01);
+}
+
+/* Checkbox and radio custom styling */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+  transition: all 200ms;
+  accent-color: var(--color-primary-500);
+}
+
+input[type="checkbox"]:hover,
+input[type="radio"]:hover {
+  transform: scale(1.1);
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  transform: scale(1.1);
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* Select dropdown styling */
+select {
+  cursor: pointer;
+  transition: all 300ms;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23f43f5e'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 1.2em 1.2em;
+  padding-right: 2.5rem;
+  appearance: none;
+}
+
+select:hover {
+  border-color: var(--color-primary-400);
+}
+
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary-300), 0 0 0 4px var(--color-soft-50),
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-color: var(--color-primary-400);
+  transform: translateY(-1px);
+}
+
+/* Textarea styling */
+textarea {
+  transition: all 300ms;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary-300), 0 0 0 4px var(--color-soft-50),
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-color: var(--color-primary-400);
+  transform: translateY(-1px);
+}
+
+/* Loading shimmer effect */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Smooth transitions for all interactive elements */
+button,
+input,
+textarea,
+select,
+label {
+  transition: all 200ms;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary-400), 0 0 0 4px transparent;
+}
