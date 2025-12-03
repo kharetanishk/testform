@@ -96,6 +96,7 @@ export default function DoctorNotesFullUI() {
           {/* ---------------- BREAKFAST ---------------- */}
           <SubSection title="Breakfast">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <TextArea label="Time" />
               <FoodQty label="Poha" />
               <FoodQty label="Upma" />
               <FoodQty label="Paratha" />
@@ -126,6 +127,7 @@ export default function DoctorNotesFullUI() {
           {/* ---------------- MID MORNING ---------------- */}
           <SubSection title="Mid Morning">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <TextArea label="Time" />
               <FoodQty label="Buttermilk" />
               <FoodQty label="Curd" />
               <FoodQty label="Fruit" />
@@ -137,6 +139,8 @@ export default function DoctorNotesFullUI() {
           {/* ---------------- LUNCH ---------------- */}
           <SubSection title="Lunch">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <TextArea label="Time" />
+              <div className="md:col-span-1"></div>
               <Qty5Select label="Rice (Bowls)" />
               <Select
                 label="Rice Type"
@@ -188,6 +192,7 @@ export default function DoctorNotesFullUI() {
           {/* ---------------- MID DAY ---------------- */}
           <SubSection title="Mid Day">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <TextArea label="Time" />
               <Qty5Select label="Sweets" checkbox />
               <Qty5Select label="Dessert" checkbox />
               <Qty5Select label="Laddu" checkbox />
@@ -204,6 +209,7 @@ export default function DoctorNotesFullUI() {
           {/* ---------------- EVENING SNACK ---------------- */}
           <SubSection title="Evening Snack">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <TextArea label="Time" />
               <FoodQty label="Biscuit / Toast" />
               <FoodQty label="Namkeen" />
               <Qty5Select label="Poha" checkbox />
@@ -230,9 +236,73 @@ export default function DoctorNotesFullUI() {
 
           {/* ---------------- DINNER ---------------- */}
           <SubSection title="Dinner (Same as Lunch + Mid-Day)">
-            <p className="text-soft-600 italic text-center py-4">
-              *Dinner repeats the same fields as Lunch + Mid-day sections.*
-            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <TextArea label="Time" />
+              <div className="md:col-span-1"></div>
+              <Qty5Select label="Rice (Bowls)" />
+              <Select
+                label="Rice Type"
+                options={["White", "Brown", "Usna/Steam", "Starch Free"]}
+              />
+              <Qty5Select label="Roti (Count)" />
+              <div className="md:col-span-2"></div>
+              <Qty5Select label="Dal (Bowls)" />
+              <Select
+                label="Dal Type"
+                options={["Yellow", "Black", "Moong", "Masoor", "Moth", "Mix"]}
+              />
+              <div className="md:col-span-2">
+                <TextArea label="Other Dal Type" />
+              </div>
+              <Qty5Select label="Sambhar (Bowls)" />
+              <Select
+                label="Sambhar Type"
+                options={["Yellow", "Black", "Moong", "Masoor", "Moth", "Mix"]}
+              />
+              <div className="md:col-span-2">
+                <TextArea label="Other Sambhar Type" />
+              </div>
+              <Qty5Select label="Curd/Kadhi (Bowls)" />
+              <Qty5Select label="Chole/Rajma/Beans (Bowls)" />
+              <FoodQty label="Chicken" />
+              <FoodQty label="Fish" />
+              <FoodQty label="Mutton" />
+              <FoodQty label="Seafood" />
+              <Qty5Select label="Pulao" checkbox />
+              <Qty5Select label="Khichdi" checkbox />
+              <Qty5Select label="Biryani" checkbox />
+              <div className="md:col-span-2">
+                <Checkbox label="Salad" />
+              </div>
+              <TextArea label="Salad Type" />
+              <TextArea label="Salad Quantity" />
+              <CheckboxWithText label="Chutney" subLabel="Type" />
+              <Checkbox label="Pickle" />
+              <div className="md:col-span-2">
+                <TextArea label="Other" />
+              </div>
+              <div className="md:col-span-2">
+                <TextArea label="Other Quantity" />
+              </div>
+              <div className="md:col-span-2">
+                <Qty5Select label="Sweets" checkbox />
+              </div>
+              <div className="md:col-span-2">
+                <Qty5Select label="Dessert" checkbox />
+              </div>
+              <div className="md:col-span-2">
+                <Qty5Select label="Laddu" checkbox />
+              </div>
+              <div className="md:col-span-2">
+                <Qty5Select label="Fruits" checkbox />
+              </div>
+              <div className="md:col-span-2">
+                <TextArea label="Other" />
+              </div>
+              <div className="md:col-span-2">
+                <TextArea label="Other Quantity" />
+              </div>
+            </div>
           </SubSection>
         </Section>
 
@@ -426,10 +496,10 @@ export default function DoctorNotesFullUI() {
                 "Instant Foods",
                 "Soft Drinks",
               ].map((i) => (
-                <Frequency key={i} label={i} />
+                <FrequencyWithQty key={i} label={i} />
               ))}
-              <Frequency label="Bread" extra={["Once a week"]} />
-              <Frequency label="Paneer" extra={["Once in 10 days"]} />
+              <FrequencyWithQty label="Bread" extra={["Once a week"]} />
+              <FrequencyWithQty label="Paneer" extra={["Once in 10 days"]} />
             </div>
           </SubSection>
 
@@ -603,6 +673,9 @@ export default function DoctorNotesFullUI() {
             <div className="md:col-span-2">
               <TextArea label="Diet Chart" />
             </div>
+            <div className="md:col-span-2">
+              <FileUpload label="Upload Diet Chart (PDF)" accept=".pdf" />
+            </div>
             <Input label="Code" />
           </div>
         </Section>
@@ -737,14 +810,112 @@ function DateInput({ label }) {
   return <Input label={label} type="date" />;
 }
 
-function TextArea({ label }) {
+function FileUpload({ label, accept = ".pdf" }) {
+  const [fileName, setFileName] = useState("");
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setFileName(file.name);
+    }
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file && file.type === "application/pdf") {
+      setFileName(file.name);
+      // You can handle the file here, e.g., store it in state or upload it
+    }
+  };
+
+  return (
+    <div className="input-group">
+      <label className="block font-semibold mb-2 text-soft-700 text-sm sm:text-base">
+        {label}
+      </label>
+      <motion.div
+        className={`border-2 border-dashed rounded-lg p-6 text-center transition-all duration-300 ${
+          isDragging
+            ? "border-primary-400 bg-primary-50"
+            : "border-soft-300 bg-white/90 hover:border-primary-300 hover:bg-primary-50/50"
+        }`}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+        whileHover={{ scale: 1.01 }}
+        whileTap={{ scale: 0.99 }}
+      >
+        <input
+          type="file"
+          accept={accept}
+          onChange={handleFileChange}
+          className="hidden"
+          id="file-upload"
+        />
+        <label
+          htmlFor="file-upload"
+          className="cursor-pointer flex flex-col items-center gap-3"
+        >
+          <motion.svg
+            className="w-12 h-12 text-primary-500"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            whileHover={{ scale: 1.1 }}
+            transition={{ type: "spring", stiffness: 400, damping: 17 }}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+            />
+          </motion.svg>
+          <div className="text-soft-700">
+            <span className="font-semibold text-primary-600 hover:text-primary-700">
+              Click to upload
+            </span>{" "}
+            or drag and drop
+          </div>
+          <p className="text-sm text-soft-500">PDF files only</p>
+          {fileName && (
+            <motion.div
+              className="mt-2 px-4 py-2 bg-primary-100 text-primary-700 rounded-lg text-sm font-medium"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              {fileName}
+            </motion.div>
+          )}
+        </label>
+      </motion.div>
+    </div>
+  );
+}
+
+function TextArea({ label, small = false }) {
   return (
     <div className="input-group">
       <label className="block font-semibold mb-2 text-soft-700 text-sm sm:text-base">
         {label}
       </label>
       <motion.textarea
-        className="form-input w-full border-2 border-soft-200 bg-white/90 p-3 rounded-lg text-soft-900 min-h-[100px] focus:border-primary-400 focus:bg-white transition-all duration-300 resize-y"
+        className={`form-input w-full border-2 border-soft-200 bg-white/90 p-3 rounded-lg text-soft-900 focus:border-primary-400 focus:bg-white transition-all duration-300 resize-y ${
+          small ? "min-h-[60px] text-sm" : "min-h-[100px]"
+        }`}
         whileFocus={{ scale: 1.01, borderColor: "var(--color-primary-400)" }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
       />
@@ -803,12 +974,19 @@ function CheckboxWithText({ label, subLabel }) {
 }
 
 function Select({ label, options }) {
+  const [selectedValue, setSelectedValue] = useState("");
+  const hasOther = options.includes("Other");
+
   return (
     <div className="input-group">
       <label className="block font-semibold mb-2 text-soft-700 text-sm sm:text-base">
         {label}
       </label>
-      <select className="form-input w-full border-2 border-soft-200 bg-white/90 p-3 rounded-lg text-soft-900 focus:border-primary-400 focus:bg-white transition-all duration-300 cursor-pointer">
+      <select
+        className="form-input w-full border-2 border-soft-200 bg-white/90 p-3 rounded-lg text-soft-900 focus:border-primary-400 focus:bg-white transition-all duration-300 cursor-pointer"
+        value={selectedValue}
+        onChange={(e) => setSelectedValue(e.target.value)}
+      >
         <option value="">Select an option</option>
         {options.map((o) => (
           <option key={o} value={o}>
@@ -816,6 +994,23 @@ function Select({ label, options }) {
           </option>
         ))}
       </select>
+      <AnimatePresence>
+        {hasOther && selectedValue === "Other" && (
+          <motion.div
+            key="other-textarea"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="mt-3"
+          >
+            <TextArea
+              label={`Please specify ${label.toLowerCase()}`}
+              small={true}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -857,6 +1052,19 @@ function Frequency({ label, extra = [] }) {
   return (
     <div className="space-y-3">
       <Checkbox label={label} />
+      <Select
+        label="Frequency"
+        options={["Daily", "Weekly", "Monthly", ...extra]}
+      />
+    </div>
+  );
+}
+
+function FrequencyWithQty({ label, extra = [] }) {
+  return (
+    <div className="space-y-3">
+      <Checkbox label={label} />
+      <TextArea label="Quantity" small={true} />
       <Select
         label="Frequency"
         options={["Daily", "Weekly", "Monthly", ...extra]}
